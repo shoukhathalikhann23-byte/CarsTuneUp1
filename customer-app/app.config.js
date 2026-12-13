@@ -1,3 +1,4 @@
+
 export default {
   expo: {
     name: "CarsTuneUp",
@@ -5,39 +6,54 @@ export default {
     version: "1.0.0",
     orientation: "portrait",
     userInterfaceStyle: "light",
+
     splash: {
       resizeMode: "contain",
       backgroundColor: "#007BFF"
     },
-    assetBundlePatterns: [
-      "**/*"
-    ],
+
+    assetBundlePatterns: ["**/*"],
+
     ios: {
       supportsTablet: true,
       bundleIdentifier: "com.carstuneup.customer"
     },
-    android: {
-      adaptiveIcon: {
-        backgroundColor: "#007BFF"
-      },
-      package: "com.carstuneup.customer",
-      permissions: [
-        "ACCESS_FINE_LOCATION",
-        "ACCESS_COARSE_LOCATION",
-        "NOTIFICATIONS"
-      ]
-    },
+
+ android: {
+  package: "com.carstuneup.customer",
+  googleServicesFile: "./google-services.json",
+
+  config: {
+    googleMaps: {
+      apiKey: "AIzaSyArrDEz9QzOAj8-Jz8zePlT8or7C6wORwk"
+    }
+  },
+
+  adaptiveIcon: {
+    backgroundColor: "#007BFF"
+  },
+
+  permissions: [
+    "ACCESS_FINE_LOCATION",
+    "ACCESS_COARSE_LOCATION",
+    "NOTIFICATIONS"
+  ]
+},
+
     web: {
       bundler: "metro",
       build: {
         serviceWorker: false
       }
     },
+
     plugins: [
       "expo-font",
       "expo-notifications",
-      "expo-location"
+      "expo-location",
+      "@react-native-google-signin/google-signin"
     ],
+
     extra: {
       apiUrl: process.env.EXPO_PUBLIC_API_URL || null,
       eas: {
